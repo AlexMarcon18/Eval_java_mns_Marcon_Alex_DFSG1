@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail du genre - Ma Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-controller"></i> Ma Collection
+            </a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="/">Accueil</a>
+                <a class="nav-link" href="/jeux">Mes Jeux</a>
+                <a class="nav-link" href="/genres">Genres</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <div th:if="${genre != null}">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+                    <li class="breadcrumb-item"><a href="/genres">Genres</a></li>
+                    <li class="breadcrumb-item active" th:text="${genre.nom}">Détail du genre</li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 th:text="${genre.nom}">Nom du genre</h2>
+                        </div>
+                        <div class="card-body">
+                            <h5>Description</h5>
+                            <p th:text="${genre.description}">Description du genre...</p>
+                            
+                            <div class="mt-4" th:if="${genre.jeux != null and !genre.jeux.empty}">
+                                <h5>Jeux de ce genre (<span th:text="${#lists.size(genre.jeux)}">0</span>)</h5>
+                                <div class="row row-cols-1 row-cols-md-2 g-3">
+                                    <div class="col" th:each="jeu : ${genre.jeux}">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h6 class="card-title" th:text="${jeu.titre}">Titre du jeu</h6>
+                                                <p class="card-text small" th:text="${#strings.abbreviate(jeu.description, 80)}">Description...</p>
+                                                <a th:href="@{/jeux/{id}(id=${jeu.id})}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye"></i> Voir
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div th:if="${genre.jeux == null or genre.jeux.empty}" class="alert alert-info">
+                                Aucun jeu associé à ce genre.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a th:href="@{/genres}" class="btn btn-outline-primary">
+                                    <i class="bi bi-arrow-left"></i> Retour à la liste
+                                </a>
+                                <a th:href="@{/genres/{id}/edit(id=${genre.id})}" class="btn btn-warning">
+                                    <i class="bi bi-pencil"></i> Modifier ce genre
+                                </a>
+                                <a th:href="@{/genres/nouveau}" class="btn btn-success">
+                                    <i class="bi bi-plus-circle"></i> Ajouter un nouveau genre
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${genre == null}" class="text-center py-5">
+            <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+            <h3 class="text-warning">Genre non trouvé</h3>
+            <p class="text-muted">Le genre demandé n'existe pas ou a été supprimé.</p>
+            <a href="/genres" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-light mt-5 py-4">
+        <div class="container text-center">
+            <p class="text-muted mb-0">
+                <i class="bi bi-heart-fill text-danger"></i> 
+                Collection de jeux vidéo - Spring Boot & Bootstrap
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

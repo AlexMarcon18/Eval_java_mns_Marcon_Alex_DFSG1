@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire jeu - Ma Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-controller"></i> Ma Collection
+            </a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="/">Accueil</a>
+                <a class="nav-link" href="/jeux">Mes Jeux</a>
+                <a class="nav-link" href="/genres">Genres</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+                        <li class="breadcrumb-item"><a href="/jeux">Mes Jeux</a></li>
+                        <li class="breadcrumb-item active" th:text="${jeu != null ? 'Modifier le jeu' : 'Nouveau jeu'}">Formulaire</li>
+                    </ol>
+                </nav>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 th:text="${jeu != null ? 'Modifier le jeu' : 'Ajouter un nouveau jeu'}">Formulaire</h2>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${jeu != null ? '/jeux/' + jeu.id + '/edit' : '/jeux/new'}" 
+                              th:object="${jeu}" method="post">
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="titre" class="form-label">Titre *</label>
+                                        <input type="text" class="form-control" id="titre" th:field="*{titre}" required>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="developpeur" class="form-label">Développeur *</label>
+                                        <input type="text" class="form-control" id="developpeur" th:field="*{developpeur}" required>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('developpeur')}" th:errors="*{developpeur}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="editeur" class="form-label">Éditeur *</label>
+                                        <input type="text" class="form-control" id="editeur" th:field="*{editeur}" required>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('editeur')}" th:errors="*{editeur}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="plateforme" class="form-label">Plateforme *</label>
+                                        <input type="text" class="form-control" id="plateforme" th:field="*{plateforme}" required>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('plateforme')}" th:errors="*{plateforme}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="dateSortie" class="form-label">Date de sortie</label>
+                                        <input type="date" class="form-control" id="dateSortie" th:field="*{dateSortie}">
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('dateSortie')}" th:errors="*{dateSortie}"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="statut" class="form-label">Statut</label>
+                                        <select class="form-select" id="statut" th:field="*{statut}">
+                                            <option value="">Sélectionner un statut</option>
+                                            <option value="À jouer">À jouer</option>
+                                            <option value="En cours">En cours</option>
+                                            <option value="Terminé">Terminé</option>
+                                            <option value="Abandonné">Abandonné</option>
+                                        </select>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('statut')}" th:errors="*{statut}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="note" class="form-label">Note (sur 10)</label>
+                                        <input type="number" class="form-control" id="note" th:field="*{note}" 
+                                               min="0" max="10" step="0.1">
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="tempsJeu" class="form-label">Temps de jeu (heures)</label>
+                                        <input type="number" class="form-control" id="tempsJeu" th:field="*{tempsJeu}" 
+                                               min="0" step="1">
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('tempsJeu')}" th:errors="*{tempsJeu}"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="genres" class="form-label">Genres</label>
+                                        <select class="form-select" id="genres" multiple th:field="*{genres}">
+                                            <option th:each="genre : ${allGenres}" 
+                                                    th:value="${genre.id}" 
+                                                    th:text="${genre.nom}"
+                                                    th:selected="${jeu != null and jeu.genres != null and jeu.genres.contains(genre)}">
+                                                Genre
+                                            </option>
+                                        </select>
+                                        <div class="form-text">Maintenez Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs genres</div>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('genres')}" th:errors="*{genres}"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" th:field="*{description}" rows="4"></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/jeux}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Annuler
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> 
+                                    <span th:text="${jeu != null ? 'Modifier' : 'Ajouter'}">Enregistrer</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-light mt-5 py-4">
+        <div class="container text-center">
+            <p class="text-muted mb-0">
+                <i class="bi bi-heart-fill text-danger"></i> 
+                Collection de jeux vidéo - Spring Boot & Bootstrap
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Ma Collection de Jeux</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .game-card {
+            transition: transform 0.2s;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        .status-badge {
+            font-size: 0.8em;
+        }
+        .rating-stars {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-controller"></i> Ma Collection
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/jeux">Mes Jeux</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/genres">Genres</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+                    <h1 class="display-4">
+                        <i class="bi bi-controller"></i> Ma Collection de Jeux
+                    </h1>
+                    <p class="lead">Gérez votre collection de jeux vidéo préférés</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-joystick display-1 text-primary"></i>
+                        <h3 class="card-title" th:text="${totalJeux}">0</h3>
+                        <p class="card-text">Jeux dans ma collection</p>
+                        <a href="/jeux" class="btn btn-primary">Voir mes jeux</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="bi bi-tags display-1 text-success"></i>
+                        <h3 class="card-title" th:text="${totalGenres}">0</h3>
+                        <p class="card-text">Genres différents</p>
+                        <a href="/genres" class="btn btn-success">Voir les genres</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" th:if="${jeuxRecents != null and !jeuxRecents.empty}">
+            <div class="col-12">
+                <h3><i class="bi bi-star"></i> Jeux récents</h3>
+                <div class="row">
+                    <div class="col-md-4" th:each="jeu : ${jeuxRecents}">
+                        <div class="card game-card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${jeu.titre}">Titre du jeu</h5>
+                                <p class="card-text" th:text="${jeu.description}">Description...</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-secondary" th:text="${jeu.plateforme}">Plateforme</span>
+                                    <span class="badge status-badge" 
+                                          th:classappend="${jeu.statut == 'Terminé'} ? 'bg-success' : (${jeu.statut == 'En cours'} ? 'bg-warning' : (${jeu.statut == 'À jouer'} ? 'bg-info' : 'bg-danger'))"
+                                          th:text="${jeu.statut}">Statut</span>
+                                </div>
+                                <div class="mt-2">
+                                    <a th:href="@{/jeux/{id}(id=${jeu.id})}" class="btn btn-sm btn-outline-primary">
+                                        Voir détails
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-light mt-5 py-4">
+        <div class="container text-center">
+            <p class="text-muted mb-0">
+                <i class="bi bi-heart-fill text-danger"></i> 
+                Collection de jeux vidéo - Spring Boot & Bootstrap
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
